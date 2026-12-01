@@ -1,0 +1,389 @@
+
+/* ---------- Global ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f4ef;
+  color: #252d35;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  background: #202f36;
+  color: #ffffff;
+  padding: 30px 8%;
+  border-bottom: 4px solid #b9a47a;
+}
+
+.header h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  color: #bdc9c8;
+  margin-top: 7px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Main ---------- */
+
+.main-content {
+  width: 92%;
+  max-width: 1400px;
+  margin: 42px auto;
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* Both sections */
+.form-section,
+.books-section {
+  background: #ffffff;
+  border: 1px solid #e9e5dc;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 0;
+  min-width: 0;
+  box-shadow: 0 5px 20px rgba(35, 45, 50, 0.04);
+}
+
+/* Prevent table from breaking the layout */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+}
+
+/* Error and loading messages */
+.main-content > .error-message,
+.main-content > .message {
+  grid-column: 1 / -1;
+}
+
+/* Responsive layout */
+@media (max-width: 950px) {
+  .main-content {
+    grid-template-columns: 1fr;
+    width: 92%;
+  }
+
+  .form-section,
+  .books-section {
+    width: 100%;
+  }
+}
+
+
+/* ---------- Form Section ---------- */
+
+.form-section,
+.books-section {
+  background: #ffffff;
+  border: 1px solid #e9e5dc;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 20px rgba(35, 45, 50, 0.04);
+}
+
+.form-section h2,
+.books-section h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: #263a40;
+  margin-bottom: 24px;
+}
+
+/* ---------- Form ---------- */
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #536268;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dedfd9;
+  border-radius: 7px;
+  background: #fafaf8;
+  color: #263a40;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #54877f;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(84, 135, 127, 0.12);
+}
+
+.form-group input::placeholder {
+  color: #a2aaa8;
+}
+
+/* ---------- Buttons ---------- */
+
+.form-buttons,
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.submit-btn {
+  background: #315e59;
+  color: #ffffff;
+}
+
+.submit-btn:hover {
+  background: #244b47;
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: #e9e8e2;
+  color: #4e5656;
+}
+
+.cancel-btn:hover {
+  background: #dcdad2;
+}
+
+.edit-btn {
+  background: #e6eee9;
+  color: #315e59;
+}
+
+.edit-btn:hover {
+  background: #d2e3d9;
+}
+
+.delete-btn {
+  background: #f7e8e5;
+  color: #a34e42;
+}
+
+.delete-btn:hover {
+  background: #f0d6d1;
+}
+
+/* ---------- Books Section ---------- */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading span {
+  background: #e9f0ec;
+  color: #315e59;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Table ---------- */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th {
+  background: #f3f4ef;
+  color: #536268;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 16px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e5de;
+}
+
+td {
+  padding: 17px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #eeeee9;
+  color: #39474b;
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #fafbf8;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td:first-child {
+  color: #84918c;
+  font-weight: 600;
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  padding: 25px 0;
+  color: #7b8985;
+  text-align: center;
+  font-size: 14px;
+}
+
+.error-message {
+  background: #fff0ed;
+  color: #a34e42;
+  border-left: 4px solid #c66c5d;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: #202f36;
+  color: #bdc9c8;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 650px) {
+  .header {
+    padding: 25px 6%;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .main-content {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .form-section,
+  .books-section {
+    padding: 20px 16px;
+  }
+
+  .form-section h2,
+  .books-section h2 {
+    font-size: 20px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
+
+
+
+/* ---------- Search Bar ---------- */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 22px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dedfd9;
+  border-radius: 7px;
+  background: #fafaf8;
+  font-size: 13px;
+  color: #263a40;
+  transition: 0.2s ease;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: #54877f;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(84, 135, 127, 0.12);
+}
+
+.search-container input::placeholder {
+  color: #a2aaa8;
+}
+
+.clear-search {
+  background: #e9e8e2;
+  color: #4e5656;
+  white-space: nowrap;
+}
+
+.clear-search:hover {
+  background: #dcdad2;
+}
