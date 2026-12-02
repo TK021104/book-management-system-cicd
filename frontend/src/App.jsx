@@ -108,7 +108,7 @@ function App() {
       'Are you sure you want to delete this book?'
     );
 
-    if (!confirmDelete) {
+    iff (!confirmDelete) {
       return;
     }
 
